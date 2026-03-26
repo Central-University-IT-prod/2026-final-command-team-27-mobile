@@ -1,0 +1,84 @@
+image: ghcr.io/cirruslabs/android-sdk:36
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+
+stages:
+  - prepare
+  - test
+  - assemble
+
+variables:
+  GRADLE_OPTS: >-
+    -Dorg.gradle.daemon=false
+    -Dorg.gradle.caching=true
+    -Dorg.gradle.parallel=true
+  GRADLE_USER_HOME: "${CI_PROJECT_DIR}/.gradle"
+
+cache: &gradle_cache
+  key: gradle-${CI_COMMIT_REF_SLUG}
+  paths:
+    - .gradle/caches/
+    - .gradle/wrapper/
+  policy: pull
+
+before_script:
+  - chmod +x ./gradlew
+
+# ---------------------------------------------------------------------------
+# Stage 1 — prepare
+# ---------------------------------------------------------------------------
+build_api_client:
+  stage: prepare
+  interruptible: true
+  cache:
+    <<: *gradle_cache
+    policy: pull-push
+  script:
+    - ./gradlew generateApiClient :api_client:assemble
+  artifacts:
+    paths:
+      - api_client/build/
+      - api_client/generated/
+    expire_in: 1 hour
+
+# ---------------------------------------------------------------------------
+# Stage 2 — test
+# ---------------------------------------------------------------------------
+unit_tests:
+  stage: test
+  interruptible: true
+  needs:
+    - job: build_api_client
+      artifacts: true
+  script:
+    - ./gradlew clean
+    - >-
+      ./gradlew
+      :app:testDebugUnitTest
+      :core:data:testDebugUnitTest
+      :designkit:testDebugUnitTest
+      :navigation:testDebugUnitTest
+      :feature:onboarding:testDebugUnitTest
+      :feature:auth:login:testDebugUnitTest
+      :feature:auth:register:testDebugUnitTest
+      :feature:form:testDebugUnitTest
+  artifacts:
+    when: always
+    expire_in: 1 week
+    reports:
+      junit: "**/build/test-results/**/TEST-*.xml"
+
+# ---------------------------------------------------------------------------
+# Stage 3 — assemble
+# ---------------------------------------------------------------------------
+assemble_apk:
+  stage: assemble
+  interruptible: true
+  script:
+    - ./gradlew :app:assembleRelease
+  artifacts:
+    paths:
+      - app/build/outputs/apk/release/
+    expire_in: 4 weeks

@@ -1,0 +1,12 @@
+<resources>
+    <string name="notification_channel_messages_name">Messages</string>
+    <string name="notification_channel_messages_description">Chat message notifications</string>
+    <string name="notification_channel_matches_name">Matches</string>
+    <string name="notification_channel_matches_description">Match and social notifications</string>
+    <string name="notification_chat_title_fallback">New message</string>
+    <string name="notification_chat_text_fallback">Open the chat to read it</string>
+    <string name="notification_match_title_fallback">New match</string>
+    <string name="notification_match_text_fallback">Open the chat and start the conversation</string>
+    <string name="notification_like_title_fallback">Someone liked you</string>
+    <string name="notification_like_text_fallback">Open the app to see who is interested</string>
+</resources>

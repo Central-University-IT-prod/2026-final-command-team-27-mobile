@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Personal -->
+    <string name="form_title">Давайте знакомиться</string>
+    <string name="form_subtitle">Добавьте фото и укажите имя</string>
+    <string name="form_photo_add">Добавить фото</string>
+    <string name="form_photo_error">Добавьте фото профиля</string>
+    <string name="form_photo_source_title">Фото профиля</string>
+    <string name="form_photo_source_camera">Сделать фото</string>
+    <string name="form_photo_source_gallery">Выбрать из галереи</string>
+    <string name="form_name_label">Имя</string>
+    <string name="form_name_placeholder">Как вас зовут?</string>
+    <string name="form_name_error">Укажите имя</string>
+
+    <!-- Profile -->
+    <string name="form_profile_title">Расскажите о себе</string>
+    <string name="form_profile_subtitle">Это поможет найти подходящих людей</string>
+    <string name="form_gender_label">Пол</string>
+    <string name="form_gender_male">Мужской</string>
+    <string name="form_gender_female">Женский</string>
+    <string name="form_gender_error">Выберите пол</string>
+    <string name="form_birth_date_label">Дата рождения</string>
+    <string name="form_birth_date_placeholder">дд.мм.гггг</string>
+    <string name="form_birth_date_error">Вам должно быть не менее 18 лет</string>
+    <string name="form_bio_label">О себе</string>
+    <string name="form_bio_placeholder">Расскажите о себе…</string>
+    <string name="form_bio_error">Заполните поле</string>
+
+    <!-- Goal -->
+    <string name="form_goal_title">Последний шаг</string>
+    <string name="form_goal_subtitle">Выберите интересы и цель</string>
+    <string name="form_tags_label">Интересы</string>
+    <string name="form_tags_hint">Выберите минимум 3</string>
+    <string name="form_tags_error">Выберите минимум 3 интереса</string>
+    <string name="form_target_label">Хочу найти</string>
+    <string name="form_target_relationships">Отношения</string>
+    <string name="form_target_friendship">Друзей</string>
+    <string name="form_target_error">Выберите цель</string>
+    <string name="form_button_finish">Газ знакомиться</string>
+
+    <!-- Common -->
+    <string name="form_button_next">Далее</string>
+    <string name="form_button_back">Назад</string>
+    <string name="form_looking_for_label">Кого ищете</string>
+    <string name="form_looking_for_error">Выберите хотя бы один вариант</string>
+    <string name="form_city_label">Город</string>
+    <string name="form_city_placeholder">Где вы живёте?</string>
+    <string name="form_city_error">Укажите город</string>
+    <string name="form_submission_error">Не удалось сохранить анкету. Проверьте интернет и попробуйте ещё раз</string>
+</resources>

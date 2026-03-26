@@ -1,0 +1,61 @@
+<resources>
+    <string name="chat_input_placeholder">Сообщение…</string>
+    <string name="chat_online">В сети</string>
+    <string name="chat_offline">Не в сети</string>
+    <string name="chat_connecting">Подключение…</string>
+    <string name="chat_typing_label">печатает</string>
+    <string name="chat_prompt_suggestions_title">Можно начать так</string>
+
+    <string name="chat_report_title">Пожаловаться</string>
+    <string name="chat_report_reason_fake">Фейковый профиль</string>
+    <string name="chat_report_reason_photo">Неприемлемое фото</string>
+    <string name="chat_report_reason_harassment">Домогательство</string>
+    <string name="chat_report_reason_spam">Спам</string>
+    <string name="chat_report_reason_other">Другое</string>
+    <string name="chat_report_details_label">Причина</string>
+    <string name="chat_report_details_placeholder">Расскажите подробнее…</string>
+    <string name="chat_report_submit">Отправить</string>
+    <string name="chat_report_success">Жалоба успешно отправлена</string>
+    <string name="chat_report_error">Возникла ошибка, попробуйте позже</string>
+
+    <string name="cashback_title_first_meetup">Кэшбек за первую встречу</string>
+    <string name="cashback_title_reengagement">Кэшбек за возвращение</string>
+    <string name="cashback_percentage">%1$d%%</string>
+    <string name="cashback_claim">Получить</string>
+    <string name="cashback_claimed">Получено!</string>
+    <string name="cashback_expired">Истекло</string>
+    <string name="cashback_meet_first">Встретьтесь впервые и потрясите телефоны вместе</string>
+    <string name="cashback_meet_reengagement">Вы давно не общались — встретьтесь и получите бонус!</string>
+    <string name="cashback_claim_success">Кэшбек успешно получен!</string>
+
+    <string name="meetup_request_sent">Вы предложили встречу</string>
+    <string name="meetup_request_received">%s предлагает встретиться!</string>
+    <string name="meetup_waiting">Ожидание ответа…</string>
+    <string name="meetup_accept">Принять</string>
+    <string name="meetup_decline">Отклонить</string>
+    <string name="meetup_cancel">Отменить</string>
+    <string name="meetup_propose">Предложить встречу</string>
+    <string name="meetup_accepted">Встреча согласована!</string>
+    <string name="meetup_ready">Встреча назначена</string>
+    <string name="meetup_declined">Встреча отклонена</string>
+    <string name="meetup_cancelled">Встреча отменена</string>
+    <string name="meetup_pick_datetime">Выбрать дату и время</string>
+    <string name="meetup_pick_location">Выбрать место</string>
+    <string name="meetup_date_label">Дата и время</string>
+    <string name="meetup_location_label">Место встречи</string>
+    <string name="meetup_location_search_hint">Поиск места…</string>
+    <string name="meetup_location_search_error">Не удалось найти место. Попробуйте другой запрос.</string>
+    <string name="meetup_location_confirm">Подтвердить</string>
+    <string name="meetup_error">Не удалось выполнить действие. Проверьте интернет и попробуйте снова</string>
+    <string name="chat_empty_title">Начните диалог!</string>
+    <string name="chat_empty_subtitle">Напишите первое сообщение или используйте подсказку</string>
+    <string name="chat_no_internet_banner">Нет интернета. Новые сообщения подтянутся после переподключения, а ваши сообщения останутся в очереди.</string>
+    <string name="chat_retry">Повторить</string>
+    <string name="chat_status_pending">Ожидает сеть</string>
+    <string name="chat_status_sending">Отправляется</string>
+    <string name="chat_status_retrying">Повторная отправка</string>
+    <string name="chat_status_failed">Не отправлено</string>
+    <string name="chat_send_error">Сообщение не отправлено. Проверьте интернет</string>
+    <string name="chat_load_error">Не удалось загрузить сообщения. Проверьте интернет</string>
+    <string name="chat_closed">Собеседник удалил переписку</string>
+</resources>

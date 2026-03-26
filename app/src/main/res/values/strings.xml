@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">match</string>
+    <string name="global_no_internet_banner">Нет интернета. Некоторые экраны могут показывать кешированные данные.</string>
+    <string name="tab_search">Поиск</string>
+    <string name="tab_requests">Заявки</string>
+    <string name="tab_chats">Чаты</string>
+    <string name="tab_profile">Профиль</string>
+</resources>

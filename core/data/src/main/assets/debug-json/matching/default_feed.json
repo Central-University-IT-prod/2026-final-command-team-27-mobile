@@ -1,0 +1,68 @@
+{
+  "remainingToday": 14,
+  "recommendations": [
+    {
+      "profile": {
+        "id": "00000000-0000-0000-0000-000000020001",
+        "name": "София",
+        "age": 25,
+        "gender": "FEMALE",
+        "photoUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+        "city": "Москва",
+        "bio": "Люблю музыку, ранние прогулки и поездки за город.",
+        "tags": [
+          { "tag": "coffee", "label": "Кофе", "emoji": "☕" },
+          { "tag": "travel", "label": "Путешествия", "emoji": "✈️" }
+        ]
+      },
+      "compatibility": {
+        "sharedTags": [
+          { "tag": "coffee", "label": "Кофе", "emoji": "☕" }
+        ],
+        "profileOnlyTags": [
+          { "tag": "music", "label": "Музыка", "emoji": "🎧" }
+        ],
+        "recommendationOnlyTags": [
+          { "tag": "travel", "label": "Путешествия", "emoji": "✈️" }
+        ],
+        "overlaps": [
+          {
+            "slot": "MORNING",
+            "label": "Утро",
+            "profileActivity": "Кофе",
+            "recommendationActivity": "Пробежка",
+            "aligned": true
+          }
+        ],
+        "score": 0.92
+      },
+      "isInterestedInYou": true
+    },
+    {
+      "profile": {
+        "id": "00000000-0000-0000-0000-000000020002",
+        "name": "Маша",
+        "age": 24,
+        "gender": "FEMALE",
+        "photoUrl": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80",
+        "city": "Казань",
+        "bio": "За кино, выставки и уютные заведения.",
+        "tags": [
+          { "tag": "cinema", "label": "Кино", "emoji": "🎬" }
+        ]
+      },
+      "compatibility": {
+        "sharedTags": [],
+        "profileOnlyTags": [
+          { "tag": "coffee", "label": "Кофе", "emoji": "☕" }
+        ],
+        "recommendationOnlyTags": [
+          { "tag": "cinema", "label": "Кино", "emoji": "🎬" }
+        ],
+        "overlaps": [],
+        "score": 0.66
+      },
+      "isInterestedInYou": false
+    }
+  ]
+}

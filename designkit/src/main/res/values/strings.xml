@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="date_picker_placeholder">дд.мм.гггг</string>
+    <string name="date_picker_previous_month">Предыдущий месяц</string>
+    <string name="date_picker_next_month">Следующий месяц</string>
+</resources>

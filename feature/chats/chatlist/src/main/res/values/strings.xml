@@ -1,0 +1,10 @@
+<resources>
+    <string name="chat_list_title">Чаты</string>
+    <string name="chat_list_no_messages">Нет сообщений</string>
+    <string name="chat_list_empty_title">Пока нет чатов</string>
+    <string name="chat_list_empty_subtitle">Начни знакомство — и сообщения появятся здесь</string>
+    <string name="chat_list_yesterday">Вчера</string>
+    <string name="chat_list_error_title">Не удалось загрузить чаты</string>
+    <string name="chat_list_error_subtitle">Проверь подключение к интернету и попробуй снова</string>
+    <string name="chat_list_retry">Повторить</string>
+</resources>

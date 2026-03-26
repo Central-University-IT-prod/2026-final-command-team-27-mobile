@@ -1,0 +1,57 @@
+<resources>
+    <string name="matching_title">Найти человека</string>
+    <string name="matching_subtitle">Свайпай, чтобы начать знакомство</string>
+    <string name="matching_report">Пожаловаться</string>
+    <string name="matching_like">LIKE</string>
+    <string name="matching_nope">NOPE</string>
+    <string name="matching_reason_prefix">Общие интересы: %s</string>
+    <string name="matching_learn_more">Узнать больше</string>
+    <string name="matching_like_restricted">Этот профиль нельзя лайкнуть с текущими настройками поиска</string>
+    <string name="matching_empty_title">Пока нет новых анкет</string>
+    <string name="matching_empty_subtitle">Загляни позже</string>
+    <string name="matching_error_title">Не удалось загрузить анкеты</string>
+    <string name="matching_error_subtitle">Проверьте подключение к интернету и попробуйте снова</string>
+    <string name="matching_retry">Попробовать снова</string>
+
+    <!-- Report -->
+    <string name="report_title">Пожаловаться</string>
+    <string name="report_reason_fake">Фейковый профиль</string>
+    <string name="report_reason_photo">Неприемлемое фото</string>
+    <string name="report_reason_harassment">Домогательство</string>
+    <string name="report_reason_spam">Спам</string>
+    <string name="report_reason_other">Другое</string>
+    <string name="report_details_label">Причина</string>
+    <string name="report_details_placeholder">Расскажите подробнее…</string>
+    <string name="report_submit">Отправить</string>
+    <string name="report_success">Жалоба успешно отправлена</string>
+    <string name="report_error">Возникла ошибка, попробуйте позже</string>
+    <string name="match_success">Есть мэтч! Можно сразу начать общение</string>
+    <string name="match_open_chat">Открыть чат</string>
+
+    <!-- Streak -->
+    <string name="streak_celebration_title">Стрик продолжается!</string>
+    <string name="streak_celebration_subtitle">Возвращайся завтра, чтобы не потерять</string>
+    <string name="streak_info_title">Ваш стрик</string>
+    <string name="streak_info_days">%d дн.</string>
+    <string name="streak_info_what_title">Что такое стрик?</string>
+    <string name="streak_info_what_body">Стрик — это количество дней подряд, когда вы просматриваете все предложенные анкеты.</string>
+    <string name="streak_info_how_title">Как увеличить?</string>
+    <string name="streak_info_how_body">Просматривайте все анкеты каждый день. Один пропущенный день — и стрик сбрасывается!</string>
+    <string name="streak_info_status_done">Сегодня выполнено</string>
+    <string name="streak_info_status_pending">Ещё не выполнено сегодня</string>
+    <string name="streak_info_status_done_hint">Возвращайтесь завтра, чтобы продолжить</string>
+    <string name="streak_info_status_pending_hint">Просмотрите все анкеты, чтобы сохранить стрик</string>
+
+    <!-- Interest badge -->
+    <string name="matching_interested_male">Вы ему интересны</string>
+    <string name="matching_interested_female">Вы ей интересны</string>
+
+    <!-- Profile detail -->
+    <string name="profile_detail_bio_title">О себе</string>
+    <string name="profile_detail_tags_title">Интересы</string>
+    <string name="profile_detail_gender_male">Мужской</string>
+    <string name="profile_detail_gender_female">Женский</string>
+    <string name="profile_detail_like">Понравилось</string>
+    <string name="profile_detail_dislike">Пропустить</string>
+    <string name="profile_detail_report">Пожаловаться</string>
+</resources>

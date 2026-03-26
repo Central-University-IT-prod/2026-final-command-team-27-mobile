@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="meetup_title">Подтверждение встречи</string>
+    <string name="meetup_waiting_title">Потрясите телефоны вместе!</string>
+    <string name="meetup_waiting_subtitle">Держите телефон рядом с телефоном партнёра и потрясите вместе</string>
+    <string name="meetup_shaking_title">Продолжайте трясти…</string>
+    <string name="meetup_shaking_subtitle">Почти готово!</string>
+    <string name="meetup_searching_title">Ищем партнёра…</string>
+    <string name="meetup_searching_subtitle">Проверяем Bluetooth-соединение</string>
+    <string name="meetup_claiming_title">Партнёр найден!</string>
+    <string name="meetup_claiming_subtitle">Получаем кэшбек…</string>
+    <string name="meetup_success_title">Кэшбек получен!</string>
+    <string name="meetup_success_subtitle">Вы оба получили кэшбек</string>
+    <string name="meetup_failed_title">Не удалось подтвердить</string>
+    <string name="meetup_failed_subtitle">Попробуйте потрясти телефоны ещё раз</string>
+    <string name="meetup_retry">Попробовать снова</string>
+    <string name="meetup_back_to_chat">Назад</string>
+</resources>

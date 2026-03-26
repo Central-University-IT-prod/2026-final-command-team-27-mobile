@@ -1,0 +1,22 @@
+{
+  "availableTags": [
+    { "tag": "coffee", "label": "Кофе", "emoji": "☕" },
+    { "tag": "music", "label": "Музыка", "emoji": "🎧" },
+    { "tag": "travel", "label": "Путешествия", "emoji": "✈️" }
+  ],
+  "profile": {
+    "id": "00000000-0000-0000-0000-000000010001",
+    "email": "json.profile@match.local",
+    "name": "Илья",
+    "birthDate": "1998-06-11",
+    "gender": "MALE",
+    "lookingFor": ["FEMALE"],
+    "streak": 5,
+    "onboardingComplete": true,
+    "createdAt": "2026-01-05T10:00:00Z",
+    "age": 27,
+    "bio": "Люблю короткие поездки, хороший кофе и живые концерты.",
+    "photoUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+    "selectedTags": ["coffee", "music"]
+  }
+}

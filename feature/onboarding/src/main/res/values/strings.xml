@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_step_first_title">Найди своих</string>
+    <string name="onboarding_step_first_description">Свайпай анкеты с общими интересами и находи людей, которые тебе по-настоящему близки</string>
+
+    <string name="onboarding_step_second_title">Общайся легко</string>
+    <string name="onboarding_step_second_description">Переписывайся, делись эмоциями, планируй встречи и проводи время вместе вживую</string>
+
+    <string name="onboarding_step_third_title">Получай бонусы</string>
+    <string name="onboarding_step_third_description">Встречайся с людьми в реальной жизни и получай приятные подарки за каждую встречу</string>
+
+    <string name="onboarding_button_next">Далее</string>
+    <string name="onboarding_button_back">Назад</string>
+    <string name="onboarding_button_skip">Пропустить</string>
+</resources>

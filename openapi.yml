@@ -1,0 +1,3277 @@
+openapi: 3.0.0
+paths:
+  /api/v1/auth/register:
+    post:
+      operationId: register
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterDto"
+      responses:
+        "201":
+          description: Пользователь создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthTokensResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "409":
+          description: Email already registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      summary: Регистрация нового пользователя
+      tags:
+        - Auth
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginDto"
+      responses:
+        "200":
+          description: Успешный вход
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthTokensResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      summary: Вход в систему
+      tags:
+        - Auth
+  /api/v1/auth/me:
+    get:
+      operationId: getCurrentUser
+      parameters: []
+      responses:
+        "200":
+          description: Профиль пользователя
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfileResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить текущего пользователя
+      tags:
+        - Auth
+  /api/v1/audit:
+    get:
+      operationId: getAuditLog
+      parameters:
+        - name: offset
+          required: false
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: limit
+          required: false
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: to
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: from
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: eventType
+          required: false
+          in: query
+          schema:
+            enum:
+              - LOGIN
+              - REGISTER
+              - ONBOARDING
+              - LIKE
+              - SKIP
+              - BLOCK
+              - REPORT
+              - MATCH
+              - UNMATCH
+              - MESSAGE
+              - SHADOW_BAN
+            type: string
+        - name: userId
+          required: false
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Список событий аудита с пагинацией
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditLogResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить ленту аудита по пользователю или событию
+      tags:
+        - audit
+  /api/v1/admin/reports:
+    get:
+      operationId: getAdminReports
+      parameters:
+        - name: reviewed
+          required: false
+          in: query
+          x-nestjs_zod-parent-title: ListReportsQuery
+          schema:
+            type: boolean
+            enum:
+              - "true"
+              - "false"
+        - name: limit
+          required: false
+          in: query
+          x-nestjs_zod-parent-title: ListReportsQuery
+          schema:
+            type: integer
+            format: int32
+        - name: offset
+          required: false
+          in: query
+          x-nestjs_zod-parent-title: ListReportsQuery
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: Список жалоб с пагинацией
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminReportsResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить список жалоб для модерации
+      tags:
+        - admin
+  /api/v1/admin/reports/{reportId}:
+    patch:
+      operationId: reviewAdminReport
+      parameters:
+        - name: reportId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReviewReportDto"
+      responses:
+        "200":
+          description: Обновленная жалоба
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminReportResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Отметить жалобу как просмотренную или непросмотренную
+      tags:
+        - admin
+  /api/v1/admin/users/{userId}:
+    get:
+      operationId: getAdminUser
+      parameters:
+        - name: userId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Расширенный профиль пользователя
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUserResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить расширенный профиль пользователя для админа
+      tags:
+        - admin
+  /api/v1/admin/users/{userId}/ban:
+    patch:
+      operationId: banAdminUser
+      parameters:
+        - name: userId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BanUserDto"
+      responses:
+        "200":
+          description: Результат обновления статуса блокировки
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BanUserResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Включить или снять shadow ban у пользователя
+      tags:
+        - admin
+  /api/v1/matches/{matchId}/messages:
+    get:
+      operationId: getMessages
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: after
+          required: false
+          in: query
+          schema:
+            type: string
+        - name: limit
+          required: false
+          in: query
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: История сообщений и мета-информация пагинации
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessagesResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Match not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Invalid query value
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить историю сообщений по мэтчу
+      tags:
+        - Conversations
+    post:
+      operationId: sendMessage
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendMessageDto"
+      responses:
+        "201":
+          description: Созданное сообщение
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendMessageResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Match not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Отправить сообщение в мэтч
+      tags:
+        - Conversations
+  /api/v1/interactions:
+    post:
+      operationId: createInteraction
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInteractionDto"
+      responses:
+        "200":
+          description: Результат взаимодействия и возможного создания мэтча
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InteractionResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Onboarding required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "409":
+          description: State conflict
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Unprocessable interaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Поставить лайк или пропуск пользователю
+      tags:
+        - Interactions
+  /api/v1/matches:
+    get:
+      operationId: getMatches
+      parameters:
+        - name: status
+          required: false
+          in: query
+          schema:
+            enum:
+              - ACTIVE
+              - CLOSED
+            type: string
+        - name: offset
+          required: false
+          in: query
+          schema:
+            type: integer
+            format: int32
+        - name: limit
+          required: false
+          in: query
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: Список мэтчей с пагинацией
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatchesListResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Onboarding required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить список мэтчей текущего пользователя
+      tags:
+        - Matches
+  /api/v1/matches/{matchId}:
+    get:
+      operationId: getMatch
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Детали мэтча
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MatchResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Match not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить детали конкретного мэтча
+      tags:
+        - Matches
+  /api/v1/matches/{matchId}/unmatch:
+    post:
+      operationId: unmatch
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Подтверждение закрытия мэтча
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UnmatchResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Match not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "409":
+          description: Match already closed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Закрыть мэтч
+      tags:
+        - Matches
+  /api/v1/matches/{matchId}/meetups:
+    post:
+      operationId: createMeetup
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Встреча создана
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeetupResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Match not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Active meetup already exists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Создать запрос на встречу
+      tags:
+        - Meetups
+  /api/v1/matches/{matchId}/meetups/active:
+    get:
+      operationId: getActiveMeetup
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Активная встреча или null
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeetupResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Match not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить активную встречу для мэтча
+      tags:
+        - Meetups
+  /api/v1/matches/{matchId}/meetups/{meetupId}:
+    patch:
+      operationId: updateMeetup
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: meetupId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMeetupDto"
+      responses:
+        "200":
+          description: Обновлённая встреча
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MeetupResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Meetup not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Invalid meetup state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Обновить встречу
+      tags:
+        - Meetups
+  /api/v1/matches/{matchId}/cashback:
+    get:
+      operationId: getCashbackOffer
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Кэшбек-предложение или null
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CashbackResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Match not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить кэшбек-предложение для мэтча
+      tags:
+        - Cashback
+  /api/v1/matches/{matchId}/cashback/{offerId}/claim:
+    post:
+      operationId: claimCashback
+      parameters:
+        - name: matchId
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: offerId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Кэшбек получен
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CashbackResponseDto"
+        "403":
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: Offer not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Already claimed or expired
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить кэшбек
+      tags:
+        - Cashback
+  /api/v1/profile/photo:
+    post:
+      operationId: uploadPhoto
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/UploadPhotoRequestDto"
+      responses:
+        "200":
+          description: URL загруженной фотографии
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadPhotoResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "413":
+          description: Photo must not exceed 10MB
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Malformed multipart upload or unsupported photo format
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Загрузить фотографию профиля
+      tags:
+        - Profile
+  /api/v1/uploads/{fileName}:
+    get:
+      operationId: getUploadedPhoto
+      parameters:
+        - name: fileName
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "302":
+          description: Redirect to presigned photo URL
+          headers:
+            Location:
+              description: Presigned URL to the photo in object storage
+              schema:
+                type: string
+        "404":
+          description: Photo not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "500":
+          description: Storage unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      summary: Получить загруженную фотографию профиля
+      tags:
+        - Profile
+  /api/v1/profile/onboarding:
+    post:
+      operationId: completeOnboarding
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OnboardingDto"
+      responses:
+        "200":
+          description: Профиль после завершения онбординга
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "409":
+          description: Onboarding already completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Validation failed or photo is required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Завершить онбординг пользователя
+      tags:
+        - Profile
+  /api/v1/profile:
+    patch:
+      operationId: updateProfile
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileDto"
+      responses:
+        "200":
+          description: Обновленный профиль пользователя
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Onboarding required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Обновить профиль текущего пользователя
+      tags:
+        - Profile
+  /api/v1/profile/fcm-token:
+    put:
+      operationId: updateFcmToken
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateFcmTokenDto"
+      responses:
+        "200":
+          description: Токен сохранён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FcmTokenResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Сохранить FCM-токен устройства
+      tags:
+        - Profile
+  /api/v1/profile/streak:
+    get:
+      operationId: getCurrentStreak
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileStreakResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Onboarding required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить текущий streak пользователя
+      tags:
+        - Profile
+  /api/v1/profile/streak/increment:
+    post:
+      operationId: incrementStreak
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileStreakResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Onboarding required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "409":
+          description: Daily recommendations are not completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Увеличить streak пользователя
+      tags:
+        - Profile
+  /api/v1/profile/tags:
+    get:
+      operationId: getAvailableTags
+      parameters: []
+      responses:
+        "200":
+          description: Список доступных тегов и ограничения выбора
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvailableTagsResponseDto"
+      summary: Доступные теги для онбординга
+      tags:
+        - Profile
+  /api/v1/recommendations:
+    get:
+      operationId: getRecommendations
+      parameters:
+        - name: limit
+          required: false
+          in: query
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: Список рекомендованных пользователей
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecommendationResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Onboarding required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить рекомендации пользователей
+      tags:
+        - Recommendations
+  /api/v1/blocks:
+    post:
+      operationId: blockUser
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlockDto"
+      responses:
+        "200":
+          description: Результат блокировки пользователя
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlockResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Onboarding required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "409":
+          description: User is already blocked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Unprocessable block request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Заблокировать пользователя
+      tags:
+        - Safety
+  /api/v1/reports:
+    post:
+      operationId: reportUser
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportDto"
+      responses:
+        "201":
+          description: Созданная жалоба
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Onboarding required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "422":
+          description: Unprocessable report request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Отправить жалобу на пользователя
+      tags:
+        - Safety
+  /api/v1/users:
+    get:
+      operationId: listUsers
+      parameters:
+        - name: page
+          required: false
+          in: query
+          x-nestjs_zod-parent-additional-properties: false
+          schema:
+            type: integer
+            format: int32
+        - name: limit
+          required: false
+          in: query
+          x-nestjs_zod-parent-additional-properties: false
+          schema:
+            type: integer
+            format: int32
+        - name: role
+          required: false
+          in: query
+          x-nestjs_zod-parent-additional-properties: false
+          schema:
+            enum:
+              - USER
+              - ADMIN
+              - MODERATOR
+            type: string
+        - name: search
+          required: false
+          in: query
+          x-nestjs_zod-parent-additional-properties: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Список пользователей
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsersListResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить список пользователей (только админ)
+      tags:
+        - Users
+  /api/v1/users/me:
+    get:
+      operationId: getMyUser
+      parameters: []
+      responses:
+        "200":
+          description: Профиль пользователя
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить свой профиль
+      tags:
+        - Users
+    patch:
+      operationId: updateMyUser
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserDto"
+      responses:
+        "200":
+          description: Профиль обновлён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Обновить свой профиль
+      tags:
+        - Users
+  /api/v1/users/{id}:
+    get:
+      operationId: getUserById
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Пользователь найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Получить пользователя по ID (только админ)
+      tags:
+        - Users
+    patch:
+      operationId: updateUser
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserDto"
+      responses:
+        "200":
+          description: Пользователь обновлён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Обновить пользователя (только админ)
+      tags:
+        - Users
+    delete:
+      operationId: deleteUser
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Пользователь удалён
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponseDto"
+        "400":
+          description: Validation failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "401":
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "403":
+          description: Insufficient permissions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractErrorResponseDto"
+      security:
+        - bearer: []
+      summary: Удалить пользователя (только админ)
+      tags:
+        - Users
+  /api/v1/health:
+    get:
+      operationId: checkHealth
+      parameters: []
+      responses:
+        "200":
+          description: Текущее состояние приложения
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponseDto"
+      summary: Health check
+      tags:
+        - Health
+info:
+  title: Hackathon API
+  description: API для хакатона PROD 2026
+  version: "1.0"
+  contact: {}
+tags:
+  - name: auth
+    description: Аутентификация и авторизация
+  - name: Profile
+    description: Профиль, фото и онбординг
+  - name: interactions
+    description: Лайки и взаимные мэтчи
+  - name: matches
+    description: Список мэтчей и детали мэтча
+  - name: Conversations
+    description: Чат и история сообщений
+  - name: recommendations
+    description: Рекомендации пользователей
+  - name: safety
+    description: Жалобы и блокировки
+  - name: audit
+    description: Аудит пользовательских событий
+  - name: users
+    description: Управление пользователями
+  - name: admin
+    description: Административные функции
+  - name: Cashback
+    description: Кэшбек-предложения
+  - name: health
+    description: Проверка состояния сервиса
+servers:
+  - url: http://localhost:3000
+    description: Local development
+  - url: /
+    description: Relative base URL
+components:
+  securitySchemes:
+    bearer:
+      scheme: bearer
+      bearerFormat: JWT
+      type: http
+  schemas:
+    RegisterDto:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          pattern: ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+        password:
+          type: string
+          minLength: 6
+      required:
+        - email
+        - password
+    AuthTokensResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            token:
+              type: string
+            userId:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            onboardingComplete:
+              type: boolean
+          required:
+            - token
+            - userId
+            - onboardingComplete
+          title: AuthTokensData
+      required:
+        - data
+      title: AuthTokensResponse
+    ContractErrorDto:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
+    ContractErrorResponseDto:
+      type: object
+      properties:
+        error:
+          $ref: "#/components/schemas/ContractErrorDto"
+      required:
+        - error
+    LoginDto:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          pattern: ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+        password:
+          type: string
+      required:
+        - email
+        - password
+    UserProfileResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            email:
+              type: string
+              format: email
+              pattern: ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+            name:
+              type: string
+              nullable: true
+            birthDate:
+              type: string
+              format: date
+              pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+              nullable: true
+            gender:
+              type: string
+              enum:
+                - MALE
+                - FEMALE
+              nullable: true
+            lookingFor:
+              type: array
+              items:
+                type: string
+                enum:
+                  - MALE
+                  - FEMALE
+            age:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+              nullable: true
+            bio:
+              type: string
+              nullable: true
+            photoUrl:
+              type: string
+              nullable: true
+            streak:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            onboardingComplete:
+              type: boolean
+            createdAt:
+              type: string
+              format: date-time
+              pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+          required:
+            - id
+            - email
+            - name
+            - birthDate
+            - gender
+            - lookingFor
+            - age
+            - bio
+            - photoUrl
+            - streak
+            - onboardingComplete
+            - createdAt
+          title: UserProfile
+      required:
+        - data
+      title: UserProfileResponse
+    AuditLogResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            entries:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  eventType:
+                    type: string
+                    enum:
+                      - LOGIN
+                      - REGISTER
+                      - ONBOARDING
+                      - LIKE
+                      - SKIP
+                      - BLOCK
+                      - REPORT
+                      - MATCH
+                      - UNMATCH
+                      - MESSAGE
+                      - SHADOW_BAN
+                  actorId:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                    nullable: true
+                  targetId:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                    nullable: true
+                  payload:
+                    type: object
+                    additionalProperties:
+                      type: string
+                    nullable: true
+                  createdAt:
+                    type: string
+                    format: date-time
+                    pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                required:
+                  - id
+                  - eventType
+                  - actorId
+                  - targetId
+                  - payload
+                  - createdAt
+                title: AuditEntry
+            meta:
+              type: object
+              properties:
+                total:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                hasMore:
+                  type: boolean
+              required:
+                - total
+                - hasMore
+              title: AuditMeta
+          required:
+            - entries
+            - meta
+          title: AuditLogData
+      required:
+        - data
+      title: AuditLogResponse
+    AdminReportsResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            reports:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  reporter:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                      name:
+                        type: string
+                      age:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        nullable: true
+                      gender:
+                        type: string
+                        enum:
+                          - MALE
+                          - FEMALE
+                        nullable: true
+                      photoUrl:
+                        type: string
+                        nullable: true
+                    required:
+                      - id
+                      - name
+                      - age
+                      - gender
+                      - photoUrl
+                    title: AdminPublicProfile
+                  reported:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                      name:
+                        type: string
+                      age:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                        nullable: true
+                      gender:
+                        type: string
+                        enum:
+                          - MALE
+                          - FEMALE
+                        nullable: true
+                      photoUrl:
+                        type: string
+                        nullable: true
+                    required:
+                      - id
+                      - name
+                      - age
+                      - gender
+                      - photoUrl
+                    title: AdminPublicProfile
+                  reason:
+                    type: string
+                  details:
+                    type: string
+                    nullable: true
+                  reviewed:
+                    type: boolean
+                  createdAt:
+                    type: string
+                    format: date-time
+                    pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                required:
+                  - id
+                  - reporter
+                  - reported
+                  - reason
+                  - details
+                  - reviewed
+                  - createdAt
+                title: AdminReport
+            meta:
+              type: object
+              properties:
+                total:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                hasMore:
+                  type: boolean
+              required:
+                - total
+                - hasMore
+              title: AdminReportsMeta
+          required:
+            - reports
+            - meta
+          title: AdminReportsData
+      required:
+        - data
+      title: AdminReportsResponse
+    ReviewReportDto:
+      type: object
+      properties:
+        reviewed:
+          type: boolean
+      required:
+        - reviewed
+      title: ReviewReportRequest
+    AdminReportResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            reporter:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                name:
+                  type: string
+                age:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                  nullable: true
+                gender:
+                  type: string
+                  enum:
+                    - MALE
+                    - FEMALE
+                  nullable: true
+                photoUrl:
+                  type: string
+                  nullable: true
+              required:
+                - id
+                - name
+                - age
+                - gender
+                - photoUrl
+              title: AdminPublicProfile
+            reported:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                name:
+                  type: string
+                age:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                  nullable: true
+                gender:
+                  type: string
+                  enum:
+                    - MALE
+                    - FEMALE
+                  nullable: true
+                photoUrl:
+                  type: string
+                  nullable: true
+              required:
+                - id
+                - name
+                - age
+                - gender
+                - photoUrl
+              title: AdminPublicProfile
+            reason:
+              type: string
+            details:
+              type: string
+              nullable: true
+            reviewed:
+              type: boolean
+            createdAt:
+              type: string
+              format: date-time
+              pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+          required:
+            - id
+            - reporter
+            - reported
+            - reason
+            - details
+            - reviewed
+            - createdAt
+          title: AdminReport
+      required:
+        - data
+      title: AdminReportResponse
+    AdminUserResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            email:
+              type: string
+              format: email
+              pattern: ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+            name:
+              type: string
+            age:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+              nullable: true
+            gender:
+              type: string
+              enum:
+                - MALE
+                - FEMALE
+              nullable: true
+            bio:
+              type: string
+              nullable: true
+            photoUrl:
+              type: string
+              nullable: true
+            isActive:
+              type: boolean
+            shadowBanned:
+              type: boolean
+            photoVerified:
+              type: boolean
+            reportsCount:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            createdAt:
+              type: string
+              format: date-time
+              pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+          required:
+            - id
+            - email
+            - name
+            - age
+            - gender
+            - bio
+            - photoUrl
+            - isActive
+            - shadowBanned
+            - photoVerified
+            - reportsCount
+            - createdAt
+          title: AdminUser
+      required:
+        - data
+      title: AdminUserResponse
+    BanUserDto:
+      type: object
+      properties:
+        shadowBanned:
+          type: boolean
+        reason:
+          type: string
+          minLength: 1
+      required:
+        - shadowBanned
+      title: BanUserRequest
+    BanUserResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            userId:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            shadowBanned:
+              type: boolean
+          required:
+            - userId
+            - shadowBanned
+          title: BanUserResult
+      required:
+        - data
+      title: BanUserResponse
+    MessagesResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            messages:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  senderId:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  senderName:
+                    type: string
+                  content:
+                    type: string
+                  createdAt:
+                    type: string
+                    format: date-time
+                    pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                  readAt:
+                    type: string
+                    format: date-time
+                    nullable: true
+                required:
+                  - id
+                  - senderId
+                  - senderName
+                  - content
+                  - createdAt
+                  - readAt
+                title: MessageItem
+            meta:
+              type: object
+              properties:
+                total:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                hasMore:
+                  type: boolean
+              required:
+                - total
+                - hasMore
+              title: MessagesPageMeta
+          required:
+            - messages
+            - meta
+          title: MessagesPage
+      required:
+        - data
+      title: MessagesResponse
+    SendMessageDto:
+      type: object
+      properties:
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        idempotencyKey:
+          type: string
+          minLength: 1
+          maxLength: 64
+      required:
+        - content
+        - idempotencyKey
+    SendMessageResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            senderId:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            senderName:
+              type: string
+            content:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+              pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+            readAt:
+              type: string
+              format: date-time
+              nullable: true
+          required:
+            - id
+            - senderId
+            - senderName
+            - content
+            - createdAt
+            - readAt
+          title: MessageItem
+      required:
+        - data
+      title: SendMessageResponse
+    CreateInteractionDto:
+      type: object
+      properties:
+        targetUserId:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        action:
+          type: string
+          enum:
+            - LIKE
+            - SKIP
+        idempotencyKey:
+          type: string
+          maxLength: 64
+      required:
+        - targetUserId
+        - action
+        - idempotencyKey
+      additionalProperties: false
+    InteractionResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            result:
+              type: string
+              enum:
+                - NOTED
+                - MATCH_CREATED
+            matchId:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+              nullable: true
+          required:
+            - result
+            - matchId
+          title: InteractionResult
+      required:
+        - data
+      title: InteractionResponse
+    MatchesListResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            matches:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  partner:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                      name:
+                        type: string
+                      age:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                      gender:
+                        type: string
+                        enum:
+                          - MALE
+                          - FEMALE
+                      bio:
+                        type: string
+                        nullable: true
+                      photoUrl:
+                        type: string
+                        nullable: true
+                    required:
+                      - id
+                      - name
+                      - age
+                      - gender
+                      - bio
+                      - photoUrl
+                    title: MatchPartner
+                  status:
+                    type: string
+                    enum:
+                      - ACTIVE
+                      - CLOSED
+                  conversationStarters:
+                    type: array
+                    items:
+                      type: string
+                    nullable: true
+                  compatibility:
+                    allOf:
+                      - $ref: "#/components/schemas/RecommendationCompatibilityDto"
+                    nullable: true
+                  lastMessage:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+                        format: uuid
+                        pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                      senderId:
+                        type: string
+                        format: uuid
+                        pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                      senderName:
+                        type: string
+                      content:
+                        type: string
+                      createdAt:
+                        type: string
+                        format: date-time
+                        pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                    required:
+                      - id
+                      - senderId
+                      - senderName
+                      - content
+                      - createdAt
+                    title: MatchLastMessage
+                    nullable: true
+                  unreadCount:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                    nullable: true
+                  createdAt:
+                    type: string
+                    format: date-time
+                    pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                required:
+                  - id
+                  - partner
+                  - status
+                  - conversationStarters
+                  - compatibility
+                  - lastMessage
+                  - unreadCount
+                  - createdAt
+                title: MatchSummary
+            meta:
+              type: object
+              properties:
+                total:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                hasMore:
+                  type: boolean
+              required:
+                - total
+                - hasMore
+              title: MatchesListMeta
+          required:
+            - matches
+            - meta
+          title: MatchesListData
+      required:
+        - data
+      title: MatchesListResponse
+    MatchResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            partner:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                name:
+                  type: string
+                age:
+                  type: integer
+                  minimum: 0
+                  maximum: 9007199254740991
+                gender:
+                  type: string
+                  enum:
+                    - MALE
+                    - FEMALE
+                bio:
+                  type: string
+                  nullable: true
+                photoUrl:
+                  type: string
+                  nullable: true
+              required:
+                - id
+                - name
+                - age
+                - gender
+                - bio
+                - photoUrl
+              title: MatchPartner
+            status:
+              type: string
+              enum:
+                - ACTIVE
+                - CLOSED
+            conversationStarters:
+              type: array
+              items:
+                type: string
+              nullable: true
+            compatibility:
+              allOf:
+                - $ref: "#/components/schemas/RecommendationCompatibilityDto"
+              nullable: true
+            lastMessage:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                  pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                senderId:
+                  type: string
+                  format: uuid
+                  pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                senderName:
+                  type: string
+                content:
+                  type: string
+                createdAt:
+                  type: string
+                  format: date-time
+                  pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+              required:
+                - id
+                - senderId
+                - senderName
+                - content
+                - createdAt
+              title: MatchLastMessage
+              nullable: true
+            unreadCount:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+              nullable: true
+            createdAt:
+              type: string
+              format: date-time
+              pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+          required:
+            - id
+            - partner
+            - status
+            - conversationStarters
+            - compatibility
+            - lastMessage
+            - unreadCount
+            - createdAt
+          title: MatchSummary
+      required:
+        - data
+      title: MatchResponse
+    UnmatchResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            closed:
+              type: boolean
+          required:
+            - closed
+          title: UnmatchResult
+      required:
+        - data
+      title: UnmatchResponse
+    UploadPhotoRequestDto:
+      type: object
+      properties:
+        photo:
+          type: string
+          format: binary
+          description: Файл фотографии профиля в формате JPEG или PNG
+      required:
+        - photo
+    UploadPhotoResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            photoUrl:
+              type: string
+          required:
+            - photoUrl
+          title: UploadPhotoResult
+      required:
+        - data
+      title: UploadPhotoResponse
+    OnboardingDto:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+        birthDate:
+          type: string
+          format: date
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+        gender:
+          type: string
+          enum:
+            - MALE
+            - FEMALE
+        lookingFor:
+          minItems: 1
+          type: array
+          items:
+            type: string
+            enum:
+              - MALE
+              - FEMALE
+        selectedTags:
+          type: array
+          items:
+            type: string
+            enum:
+              - morning_coffee
+              - evening_sport
+              - friday_dining
+              - weekend_travel
+              - home_cooking
+              - gastronomy
+              - night_owl
+              - entertainment
+          uniqueItems: true
+        bio:
+          type: string
+          maxLength: 500
+      required:
+        - name
+        - birthDate
+        - gender
+        - lookingFor
+        - selectedTags
+      additionalProperties: false
+    ProfileResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            email:
+              type: string
+              format: email
+              pattern: ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+            name:
+              type: string
+            birthDate:
+              type: string
+              format: date
+              pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
+            age:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            gender:
+              type: string
+              enum:
+                - MALE
+                - FEMALE
+            lookingFor:
+              type: array
+              items:
+                type: string
+                enum:
+                  - MALE
+                  - FEMALE
+            bio:
+              type: string
+              nullable: true
+            photoUrl:
+              type: string
+              nullable: true
+            selectedTags:
+              type: array
+              items:
+                type: string
+            streak:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            onboardingComplete:
+              type: boolean
+            createdAt:
+              type: string
+              format: date-time
+              pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+          required:
+            - id
+            - email
+            - name
+            - birthDate
+            - age
+            - gender
+            - lookingFor
+            - bio
+            - photoUrl
+            - selectedTags
+            - streak
+            - onboardingComplete
+            - createdAt
+          title: MyProfile
+      required:
+        - data
+      title: ProfileResponse
+    UpdateProfileDto:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+        bio:
+          type: string
+          maxLength: 500
+        lookingFor:
+          minItems: 1
+          type: array
+          items:
+            type: string
+            enum:
+              - MALE
+              - FEMALE
+        selectedTags:
+          type: array
+          items:
+            type: string
+            enum:
+              - morning_coffee
+              - evening_sport
+              - friday_dining
+              - weekend_travel
+              - home_cooking
+              - gastronomy
+              - night_owl
+              - entertainment
+          uniqueItems: true
+      additionalProperties: false
+    UpdateFcmTokenDto:
+      type: object
+      properties:
+        fcmToken:
+          type: string
+          minLength: 1
+          maxLength: 512
+      required:
+        - fcmToken
+      additionalProperties: false
+    FcmTokenResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            saved:
+              type: boolean
+          required:
+            - saved
+      required:
+        - data
+    ProfileStreakResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            streak:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            completedToday:
+              type: boolean
+          required:
+            - streak
+            - completedToday
+          title: ProfileStreak
+      required:
+        - data
+      title: ProfileStreakResponse
+    AvailableTagsResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            tags:
+              type: array
+              items:
+                type: object
+                properties:
+                  tag:
+                    type: string
+                  label:
+                    type: string
+                  emoji:
+                    type: string
+                  category:
+                    type: string
+                required:
+                  - tag
+                  - label
+                  - emoji
+                  - category
+                title: AvailableTag
+            minSelect:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            maxSelect:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+          required:
+            - tags
+            - minSelect
+            - maxSelect
+          title: AvailableTagsData
+      required:
+        - data
+      title: AvailableTagsResponse
+    Gender:
+      type: string
+      enum:
+        - MALE
+        - FEMALE
+    RecommendationUserDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        age:
+          type: integer
+          format: int32
+          minimum: 0
+        gender:
+          allOf:
+            - $ref: "#/components/schemas/Gender"
+        bio:
+          type: string
+          nullable: true
+        photoUrl:
+          type: string
+          nullable: true
+        tags:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecommendationTagDto"
+      required:
+        - id
+        - name
+        - age
+        - gender
+        - bio
+        - photoUrl
+        - tags
+    RecommendationTagDto:
+      type: object
+      properties:
+        tag:
+          type: string
+        label:
+          type: string
+        emoji:
+          type: string
+      required:
+        - tag
+        - label
+        - emoji
+    RecommendationParallelDto:
+      type: object
+      properties:
+        period:
+          type: string
+        periodLabel:
+          type: string
+        userActivity:
+          type: string
+        candidateActivity:
+          type: string
+        match:
+          type: boolean
+      required:
+        - period
+        - periodLabel
+        - userActivity
+        - candidateActivity
+        - match
+    RecommendationCompatibilityDto:
+      type: object
+      properties:
+        score:
+          type: number
+          format: double
+          nullable: true
+          description: Compatibility score, null если ML недоступен
+        commonTags:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecommendationTagDto"
+        userUniqueTags:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecommendationTagDto"
+        candidateUniqueTags:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecommendationTagDto"
+        parallels:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecommendationParallelDto"
+      required:
+        - score
+        - commonTags
+        - userUniqueTags
+        - candidateUniqueTags
+        - parallels
+    RecommendationItemDto:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/RecommendationUserDto"
+        compatibility:
+          $ref: "#/components/schemas/RecommendationCompatibilityDto"
+        isInterestedInYou:
+          type: boolean
+      required:
+        - user
+        - compatibility
+        - isInterestedInYou
+    RecommendationsDataDto:
+      type: object
+      properties:
+        candidates:
+          type: array
+          items:
+            $ref: "#/components/schemas/RecommendationItemDto"
+        dailyRemaining:
+          type: integer
+          format: int32
+          minimum: 0
+        pendingLikes:
+          type: integer
+          format: int32
+          minimum: 0
+      required:
+        - candidates
+        - dailyRemaining
+        - pendingLikes
+    RecommendationResponseDto:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/RecommendationsDataDto"
+      required:
+        - data
+    BlockDto:
+      type: object
+      properties:
+        targetUserId:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+      required:
+        - targetUserId
+      additionalProperties: false
+    BlockResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            blocked:
+              type: boolean
+            matchClosed:
+              type: boolean
+          required:
+            - blocked
+            - matchClosed
+          title: BlockResult
+      required:
+        - data
+      title: BlockResponse
+    ReportDto:
+      type: object
+      properties:
+        targetUserId:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        reason:
+          type: string
+          enum:
+            - FAKE_PROFILE
+            - INAPPROPRIATE_PHOTO
+            - HARASSMENT
+            - SPAM
+            - OTHER
+        details:
+          type: string
+          maxLength: 1000
+      required:
+        - targetUserId
+        - reason
+      additionalProperties: false
+    ReportResponseDto:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            reportId:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          required:
+            - reportId
+          title: ReportResult
+      required:
+        - data
+      title: ReportResponse
+    UsersListResponseDto:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+                pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+              email:
+                type: string
+                format: email
+                pattern: ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+              name:
+                type: string
+              role:
+                type: string
+                enum:
+                  - USER
+                  - ADMIN
+                  - MODERATOR
+              createdAt:
+                type: string
+                format: date-time
+                pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+              updatedAt:
+                type: string
+                format: date-time
+                pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+            required:
+              - id
+              - email
+              - name
+              - role
+              - createdAt
+              - updatedAt
+            title: UserSummary
+        meta:
+          type: object
+          properties:
+            total:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            page:
+              type: integer
+              exclusiveMinimum: 0
+              maximum: 9007199254740991
+            limit:
+              type: integer
+              exclusiveMinimum: 0
+              maximum: 9007199254740991
+            totalPages:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+          required:
+            - total
+            - page
+            - limit
+            - totalPages
+          title: UsersPaginationMeta
+      required:
+        - items
+        - meta
+      title: UsersListResponse
+    UserResponseDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        email:
+          type: string
+          format: email
+          pattern: ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+        name:
+          type: string
+        role:
+          type: string
+          enum:
+            - USER
+            - ADMIN
+            - MODERATOR
+        createdAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+        updatedAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+      required:
+        - id
+        - email
+        - name
+        - role
+        - createdAt
+        - updatedAt
+      title: UserSummary
+    UpdateUserDto:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+      additionalProperties: false
+    HealthResponseDto:
+      type: object
+      properties:
+        status:
+          type: string
+        db:
+          type: string
+        ml:
+          type: string
+        storage:
+          type: string
+        uptime:
+          type: integer
+          format: int64
+        version:
+          type: string
+      required:
+        - status
+        - db
+        - uptime
+    CashbackItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        matchId:
+          type: string
+          format: uuid
+        meetupId:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum:
+            - FIRST_MEETUP
+            - REENGAGEMENT
+        percentage:
+          type: integer
+          format: int32
+          minimum: 1
+        status:
+          type: string
+          enum:
+            - AVAILABLE
+            - CLAIMED
+            - EXPIRED
+        expiresAt:
+          type: string
+          format: date-time
+        claimedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - matchId
+        - meetupId
+        - type
+        - percentage
+        - status
+        - expiresAt
+        - createdAt
+      title: CashbackItem
+    CashbackResponseDto:
+      type: object
+      properties:
+        data:
+          allOf:
+            - $ref: "#/components/schemas/CashbackItem"
+          nullable: true
+      required:
+        - data
+      title: CashbackResponse
+    MeetupItem:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        matchId:
+          type: string
+          format: uuid
+        creatorId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+            - PENDING
+            - ACCEPTED
+            - DECLINED
+            - CANCELLED
+        dateTime:
+          type: string
+          format: date-time
+          nullable: true
+        latitude:
+          type: number
+          format: double
+          nullable: true
+        longitude:
+          type: number
+          format: double
+          nullable: true
+        placeName:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - matchId
+        - creatorId
+        - status
+        - createdAt
+        - updatedAt
+      title: MeetupItem
+    MeetupResponseDto:
+      type: object
+      properties:
+        data:
+          $ref: "#/components/schemas/MeetupItem"
+      required:
+        - data
+      title: MeetupResponse
+    UpdateMeetupDto:
+      type: object
+      properties:
+        action:
+          type: string
+          enum:
+            - accept
+            - decline
+            - cancel
+            - update_details
+        dateTime:
+          type: string
+          format: date-time
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+        placeName:
+          type: string
+      required:
+        - action
+      title: UpdateMeetup
+security:
+  - bearer: []

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="register_title">Создать аккаунт</string>
+    <string name="register_subtitle">Зарегистрируйтесь, чтобы начать</string>
+
+    <string name="register_email_label">Почта</string>
+    <string name="register_email_placeholder">example@mail.com</string>
+    <string name="register_email_error">Введите корректный email</string>
+
+    <string name="register_password_label">Пароль</string>
+    <string name="register_password_placeholder">Минимум 6 символов</string>
+    <string name="register_password_error">Пароль должен быть не менее 6 символов</string>
+    <string name="register_password_show">Показать</string>
+    <string name="register_password_hide">Скрыть</string>
+
+    <string name="register_confirm_password_label">Подтвердите пароль</string>
+    <string name="register_confirm_password_placeholder">Повторите пароль</string>
+    <string name="register_confirm_password_error">Пароли не совпадают</string>
+
+    <string name="register_button">Зарегистрироваться</string>
+    <string name="register_error_conflict">Этот email уже зарегистрирован. Попробуйте войти</string>
+    <string name="register_error_network">Нет подключения к интернету. Проверьте соединение и попробуйте снова</string>
+    <string name="register_error_server">Сервер временно недоступен. Попробуйте чуть позже</string>
+    <string name="register_error_unknown">Не удалось создать аккаунт. Попробуйте ещё раз</string>
+
+    <string name="register_has_account">Есть аккаунт?</string>
+    <string name="register_login">Войдите</string>
+</resources>

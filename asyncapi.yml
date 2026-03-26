@@ -1,0 +1,285 @@
+asyncapi: 2.6.0
+info:
+  title: Hackathon Dating App - Chat WebSocket API
+  version: 1.0.0
+  description: |
+    Real-time chat protocol for the mobile application.
+
+    Transport details:
+    - Namespace: /chat
+    - Protocol: Socket.IO over WebSocket
+    - Authentication: JWT in handshake auth.token or Authorization header
+
+defaultContentType: application/json
+
+servers:
+  development:
+    url: localhost:3000/chat
+    protocol: ws
+    description: Local development server
+  staging:
+    url: <staging-host>:3000/chat
+    protocol: ws
+    description: Staging server
+  production:
+    url: <production-host>/chat
+    protocol: wss
+    description: Production server
+
+channels:
+  joinMatch:
+    description: Client requests joining a match room before receiving real-time events.
+    publish:
+      operationId: joinMatch
+      summary: Join a match chat room
+      message:
+        $ref: '#/components/messages/JoinMatch'
+
+  sendMessage:
+    description: Client sends a chat message into the active match room.
+    publish:
+      operationId: sendMessage
+      summary: Send a chat message
+      message:
+        $ref: '#/components/messages/SendMessage'
+
+  typing:
+    description: Client notifies the partner that typing has started.
+    publish:
+      operationId: typing
+      summary: Notify partner about typing
+      message:
+        $ref: '#/components/messages/Typing'
+
+  leaveMatch:
+    description: Client leaves the active match room.
+    publish:
+      operationId: leaveMatch
+      summary: Leave a match chat room
+      message:
+        $ref: '#/components/messages/LeaveMatch'
+
+  joinedMatch:
+    description: Server confirms that the client successfully joined a room.
+    subscribe:
+      operationId: onJoinedMatch
+      summary: Joined match room confirmation
+      message:
+        $ref: '#/components/messages/JoinedMatch'
+
+  newMessage:
+    description: Server broadcasts a new message to every client in the room, including the sender.
+    subscribe:
+      operationId: onNewMessage
+      summary: New message in the match
+      message:
+        $ref: '#/components/messages/NewMessage'
+
+  partnerTyping:
+    description: Server forwards typing activity to the other participant in the room.
+    subscribe:
+      operationId: onPartnerTyping
+      summary: Partner is typing
+      message:
+        $ref: '#/components/messages/PartnerTyping'
+
+  matchClosed:
+    description: Server notifies room participants that the match was closed.
+    subscribe:
+      operationId: onMatchClosed
+      summary: Match was closed
+      message:
+        $ref: '#/components/messages/MatchClosed'
+
+  error:
+    description: Server-side validation, authorization or runtime error.
+    subscribe:
+      operationId: onError
+      summary: Error event
+      message:
+        $ref: '#/components/messages/Error'
+
+components:
+  messages:
+    JoinMatch:
+      name: JoinMatch
+      title: joinMatch payload
+      payload:
+        $ref: '#/components/schemas/JoinMatchPayload'
+
+    SendMessage:
+      name: SendMessage
+      title: sendMessage payload
+      payload:
+        $ref: '#/components/schemas/SendMessagePayload'
+
+    Typing:
+      name: Typing
+      title: typing payload
+      payload:
+        $ref: '#/components/schemas/TypingPayload'
+
+    LeaveMatch:
+      name: LeaveMatch
+      title: leaveMatch payload
+      payload:
+        $ref: '#/components/schemas/LeaveMatchPayload'
+
+    JoinedMatch:
+      name: JoinedMatch
+      title: joinedMatch event
+      payload:
+        $ref: '#/components/schemas/JoinedMatchPayload'
+
+    NewMessage:
+      name: NewMessage
+      title: newMessage event
+      payload:
+        $ref: '#/components/schemas/NewMessagePayload'
+
+    PartnerTyping:
+      name: PartnerTyping
+      title: partnerTyping event
+      payload:
+        $ref: '#/components/schemas/PartnerTypingPayload'
+
+    MatchClosed:
+      name: MatchClosed
+      title: matchClosed event
+      payload:
+        $ref: '#/components/schemas/MatchClosedPayload'
+
+    Error:
+      name: Error
+      title: error event
+      payload:
+        $ref: '#/components/schemas/ErrorPayload'
+
+  schemas:
+    Uuid:
+      type: string
+      format: uuid
+
+    IsoDateTime:
+      type: string
+      format: date-time
+
+    JoinMatchPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - matchId
+      properties:
+        matchId:
+          $ref: '#/components/schemas/Uuid'
+
+    SendMessagePayload:
+      type: object
+      additionalProperties: false
+      required:
+        - matchId
+        - content
+        - idempotencyKey
+      properties:
+        matchId:
+          $ref: '#/components/schemas/Uuid'
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: Trimmed message text
+        idempotencyKey:
+          type: string
+          minLength: 1
+          maxLength: 64
+          description: Client-generated key for exactly-once semantics
+
+    TypingPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - matchId
+      properties:
+        matchId:
+          $ref: '#/components/schemas/Uuid'
+
+    LeaveMatchPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - matchId
+      properties:
+        matchId:
+          $ref: '#/components/schemas/Uuid'
+
+    JoinedMatchPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - matchId
+      properties:
+        matchId:
+          $ref: '#/components/schemas/Uuid'
+
+    NewMessagePayload:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - senderId
+        - senderName
+        - content
+        - createdAt
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        senderId:
+          $ref: '#/components/schemas/Uuid'
+        senderName:
+          type: string
+        content:
+          type: string
+        createdAt:
+          $ref: '#/components/schemas/IsoDateTime'
+
+    PartnerTypingPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - userId
+      properties:
+        userId:
+          $ref: '#/components/schemas/Uuid'
+
+    MatchClosedPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - matchId
+        - reason
+      properties:
+        matchId:
+          $ref: '#/components/schemas/Uuid'
+        reason:
+          type: string
+          enum:
+            - UNMATCHED
+            - BLOCKED
+
+    ErrorPayload:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          enum:
+            - VALIDATION_ERROR
+            - MATCH_NOT_FOUND
+            - NOT_MATCH_PARTICIPANT
+            - MATCH_CLOSED
+            - INTERNAL_SERVER_ERROR
+        message:
+          type: string

@@ -1,0 +1,24 @@
+{
+  "availableTags": [
+    { "tag": "hiking", "label": "Хайкинг", "emoji": "🥾" },
+    { "tag": "coffee", "label": "Кофе", "emoji": "☕" },
+    { "tag": "music", "label": "Музыка", "emoji": "🎧" },
+    { "tag": "travel", "label": "Путешествия", "emoji": "✈️" },
+    { "tag": "books", "label": "Книги", "emoji": "📚" }
+  ],
+  "profile": {
+    "id": "00000000-0000-0000-0000-000000010002",
+    "email": "json.rich@match.local",
+    "name": "Никита",
+    "birthDate": "1996-03-22",
+    "gender": "MALE",
+    "lookingFor": ["FEMALE"],
+    "streak": 17,
+    "onboardingComplete": true,
+    "createdAt": "2025-11-20T18:30:00Z",
+    "age": 29,
+    "bio": "Собираю маршруты на выходные, люблю длинные разговоры, книги и новые города.",
+    "photoUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
+    "selectedTags": ["hiking", "travel", "books", "coffee"]
+  }
+}

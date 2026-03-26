@@ -1,0 +1,114 @@
+[versions]
+agp = "9.1.0"
+analytics = "8.0.0"
+coreKtx = "1.18.0"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+datetime = "0.7.1"
+ktlint = "1.8.0"
+ktor = "3.4.1"
+lifecycle = "2.10.0"
+activityCompose = "1.13.0"
+kotlin = "2.3.20"
+koin = "4.2.0-RC2"
+compose = "2026.03.00"
+openapiGeneratorCli = "7.20.0"
+preference = "1.2.1"
+runner = "1.7.0"
+serialization = "1.10.0"
+coroutines = "1.10.2"
+turbine = "1.2.1"
+mockk = "1.14.9"
+appcompat = "1.7.1"
+material = "1.13.0"
+ksp = "2.3.6"
+navigation = "2.9.7"
+room = "2.8.4"
+coil = "3.4.0"
+firebaseBom = "34.10.0"
+googleServises = "4.4.4"
+coroutinesPlayServices = "1.10.2"
+lifecycleProcess = "2.10.0"
+socketio = "2.1.2"
+
+[libraries]
+socketio = { module = "io.socket:socket.io-client", version.ref = "socketio" }
+analytics = { module = "io.appmetrica.analytics:analytics", version.ref = "analytics" }
+ktlint = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }
+generator = { module = "org.openapitools:openapi-generator-cli", version.ref = "openapiGeneratorCli" }
+preferences = { module = "androidx.preference:preference-ktx", version.ref = "preference" }
+androidx-runner = { module = "androidx.test:runner", version.ref = "runner" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
+koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-compose-material-icons = { group = "androidx.compose.material", name = "material-icons-core" }
+androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+ktor-client-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+mockk-android = { module = "io.mockk:mockk-android", version.ref = "mockk" }
+koin-test = { module = "io.insert-koin:koin-test", version.ref = "koin" }
+datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+ktor = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-android = { module = "io.ktor:ktor-client-android", version.ref = "ktor" }
+ktor-content-negotation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor" }
+ktor-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+navigation = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
+navigation-test = { module = "androidx.navigation:navigation-testing", version.ref = "navigation" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutinesPlayServices" }
+androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "lifecycleProcess" }
+[bundles]
+coroutines = ["coroutines", "coroutines-android"]
+androidx = [
+    "androidx-core-ktx", "androidx-compose-ui", "androidx-compose-ui-graphics",
+    "androidx-compose-ui-tooling-preview", "androidx-compose-material3",
+    "androidx-lifecycle-viewmodel-ktx", "androidx-lifecycle-runtime-compose",
+    "androidx-activity-compose", "androidx-appcompat", "material"
+]
+androidx-debug = [
+    "androidx-compose-ui-tooling", "androidx-compose-ui-test-manifest"
+]
+test-androidx = ["androidx-junit", "androidx-compose-ui-test-junit4", "androidx-espresso-core", "androidx-runner", "mockk-android"]
+koin = ["koin-android", "koin-androidx-compose"]
+network = ["ktor", "ktor-android", "ktor-content-negotation", "ktor-logging", "ktor-json"]
+room = ["room-ktx", "room-runtime"]
+test = ["junit", "coroutines-test", "turbine", "mockk", "koin-test"]
+
+[plugins]
+google-services = {id = "com.google.gms.google-services", version.ref = "googleServises"}
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+room = { id = "androidx.room", version.ref = "room" }

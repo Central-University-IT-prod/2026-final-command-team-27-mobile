@@ -1,0 +1,612 @@
+kotlin version: 2.3.10
+error message: org.jetbrains.kotlin.fir.pipeline.IrGenerationExtensionException: Back-end: Please report this problem https://kotl.in/issue
+/Users/ahmed/AndroidStudioProjects/t-match/api_client/generated/src/main/kotlin/com/prod/data/remote/generated/models/AuditEntry.kt:32:1
+Problem with `@Serializable
+data class AuditEntry {
+  constructor(id: Uuid, eventType: EventType, actorId: Uuid?, targetId: Uuid?, payload: Map<String, Any>?, createdAt: Instant) /* primary */ {
+    super/*Any*/()
+    /* <init>() */
+
+  }
+
+  @SerialName(value = "id")
+  val id: Uuid
+    field = id
+    get
+
+  @SerialName(value = "eventType")
+  val eventType: EventType
+    field = eventType
+    get
+
+  @SerialName(value = "actorId")
+  val actorId: Uuid?
+    field = actorId
+    get
+
+  @SerialName(value = "targetId")
+  val targetId: Uuid?
+    field = targetId
+    get
+
+  @SerialName(value = "payload")
+  @Contextual
+  val payload: Map<String, Any>?
+    field = payload
+    get
+
+  @SerialName(value = "createdAt")
+  val createdAt: Instant
+    field = createdAt
+    get
+
+  @Serializable
+  enum class EventType : Enum<EventType> {
+    private constructor(value: String) /* primary */ {
+      super/*Enum*/<EventType>()
+      /* <init>() */
+
+    }
+
+    val value: String
+      field = value
+      get
+
+    @SerialName(value = "LOGIN")
+    LOGIN = EventType(value = "LOGIN")
+
+    @SerialName(value = "REGISTER")
+    REGISTER = EventType(value = "REGISTER")
+
+    @SerialName(value = "ONBOARDING")
+    ONBOARDING = EventType(value = "ONBOARDING")
+
+    @SerialName(value = "LIKE")
+    LIKE = EventType(value = "LIKE")
+
+    @SerialName(value = "SKIP")
+    SKIP = EventType(value = "SKIP")
+
+    @SerialName(value = "BLOCK")
+    BLOCK = EventType(value = "BLOCK")
+
+    @SerialName(value = "REPORT")
+    REPORT = EventType(value = "REPORT")
+
+    @SerialName(value = "MATCH")
+    MATCH = EventType(value = "MATCH")
+
+    @SerialName(value = "UNMATCH")
+    UNMATCH = EventType(value = "UNMATCH")
+
+    @SerialName(value = "MESSAGE")
+    MESSAGE = EventType(value = "MESSAGE")
+
+    @SerialName(value = "SHADOW_BAN")
+    SHADOW_BAN = EventType(value = "SHADOW_BAN")
+
+    /* static */ fun values(): Array<EventType> /* Synthetic body for ENUM_VALUES */
+
+    /* static */ fun valueOf(value: String): EventType /* Synthetic body for ENUM_VALUEOF */
+
+    /* static */ val entries: EnumEntries<EventType>
+      get(): EnumEntries<EventType> /* Synthetic body for ENUM_ENTRIES */
+
+    companion object Companion {
+      private constructor() /* primary */ {
+        super/*Any*/()
+        /* <init>() */
+
+      }
+
+      fun serializer(): KSerializer<EventType>
+
+      /* fake */ override operator fun equals(other: Any?): Boolean
+
+      /* fake */ override fun hashCode(): Int
+
+      /* fake */ override fun toString(): String
+
+    }
+
+    /* fake */ override operator fun compareTo(other: EventType): Int
+
+    protected /* fake */ override fun clone(): Any
+
+    /* fake */ override operator fun equals(other: Any?): Boolean
+
+    /* fake */ override fun hashCode(): Int
+
+    /* fake */ override fun toString(): String
+
+    @IntrinsicConstEvaluation
+    /* fake */ override val name: String
+      /* fake */ override get(): String
+
+    /* fake */ override val ordinal: Int
+      /* fake */ override get(): Int
+
+    /* fake */ override fun getDeclaringClass(): @FlexibleNullability Class<@FlexibleNullability EventType?>?
+
+    /* fake */ override fun describeConstable(): @FlexibleNullability Optional<@FlexibleNullability EnumDesc<@FlexibleNullability EventType?>?>?
+
+    @Deprecated(message = "Deprecated in Java")
+    protected_and_package /* fake */ override fun finalize()
+
+  }
+
+  companion object Companion {
+    private constructor() /* primary */ {
+      super/*Any*/()
+      /* <init>() */
+
+    }
+
+    fun serializer(): KSerializer<AuditEntry>
+
+    /* fake */ override operator fun equals(other: Any?): Boolean
+
+    /* fake */ override fun hashCode(): Int
+
+    /* fake */ override fun toString(): String
+
+  }
+
+  @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
+  object $serializer : GeneratedSerializer<AuditEntry> {
+    private constructor() /* primary */ {
+      super/*Any*/()
+      /* <init>() */
+
+    }
+
+    override fun serialize(encoder: Encoder, value: AuditEntry)
+
+    override fun deserialize(decoder: Decoder): AuditEntry
+
+    override val descriptor: SerialDescriptor
+      override get
+
+    override fun childSerializers(): Array<KSerializer<*>>
+
+    /* fake */ override fun typeParametersSerializers(): Array<KSerializer<*>>
+
+    /* fake */ override operator fun equals(other: Any?): Boolean
+
+    /* fake */ override fun hashCode(): Int
+
+    /* fake */ override fun toString(): String
+
+  }
+
+  operator fun component1(): Uuid {
+    return <this>.#id
+  }
+
+  operator fun component2(): EventType {
+    return <this>.#eventType
+  }
+
+  operator fun component3(): Uuid? {
+    return <this>.#actorId
+  }
+
+  operator fun component4(): Uuid? {
+    return <this>.#targetId
+  }
+
+  operator fun component5(): Map<String, Any>? {
+    return <this>.#payload
+  }
+
+  operator fun component6(): Instant {
+    return <this>.#createdAt
+  }
+
+  fun copy(id: Uuid = <this>.#id, eventType: EventType = <this>.#eventType, actorId: Uuid? = <this>.#actorId, targetId: Uuid? = <this>.#targetId, payload: Map<String, Any>? = <this>.#payload, createdAt: Instant = <this>.#createdAt): AuditEntry {
+    return AuditEntry(id = id, eventType = eventType, actorId = actorId, targetId = targetId, payload = payload, createdAt = createdAt)
+  }
+
+  override fun toString(): String {
+    return "AuditEntry(" + "id=" + <this>.#id + ", " + "eventType=" + <this>.#eventType + ", " + "actorId=" + <this>.#actorId + ", " + "targetId=" + <this>.#targetId + ", " + "payload=" + <this>.#payload + ", " + "createdAt=" + <this>.#createdAt + ")"
+  }
+
+  override fun hashCode(): Int {
+    var result: Int = <this>.#id.hashCode()
+    result = result.times(other = 31).plus(other = <this>.#eventType.hashCode())
+    result = result.times(other = 31).plus(other = when {
+      EQEQ(arg0 = <this>.#actorId, arg1 = null) -> 0
+      else -> <this>.#actorId.hashCode()
+    })
+    result = result.times(other = 31).plus(other = when {
+      EQEQ(arg0 = <this>.#targetId, arg1 = null) -> 0
+      else -> <this>.#targetId.hashCode()
+    })
+    result = result.times(other = 31).plus(other = when {
+      EQEQ(arg0 = <this>.#payload, arg1 = null) -> 0
+      else -> <this>.#payload.hashCode()
+    })
+    result = result.times(other = 31).plus(other = <this>.#createdAt.hashCode())
+    return result
+  }
+
+  override operator fun equals(other: Any?): Boolean {
+    when {
+      EQEQEQ(arg0 = <this>, arg1 = other) -> return true
+    }
+    when {
+      other !is AuditEntry -> return false
+    }
+    val tmp0_other_with_cast: AuditEntry = other /*as AuditEntry */
+    when {
+      EQEQ(arg0 = <this>.#id, arg1 = tmp0_other_with_cast.#id).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#eventType, arg1 = tmp0_other_with_cast.#eventType).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#actorId, arg1 = tmp0_other_with_cast.#actorId).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#targetId, arg1 = tmp0_other_with_cast.#targetId).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#payload, arg1 = tmp0_other_with_cast.#payload).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#createdAt, arg1 = tmp0_other_with_cast.#createdAt).not() -> return false
+    }
+    return true
+  }
+
+  @JvmStatic
+  internal /* static */ fun write$Self(self: AuditEntry, output: CompositeEncoder, serialDesc: SerialDescriptor)
+
+  internal constructor(seen0: Int, id: Uuid?, eventType: EventType?, actorId: Uuid?, targetId: Uuid?, payload: Map<String, Any>?, createdAt: Instant?, serializationConstructorMarker: SerializationConstructorMarker?)
+
+}
+
+`
+Details: kotlinx.serialization compiler plugin internal error: unable to transform declaration, see cause
+	at org.jetbrains.kotlin.fir.pipeline.Fir2IrPipeline.applyIrGenerationExtensions(convertToIr.kt:577)
+	at org.jetbrains.kotlin.fir.pipeline.Fir2IrPipeline.runActualizationPipeline(convertToIr.kt:279)
+	at org.jetbrains.kotlin.fir.pipeline.Fir2IrPipeline.convertToIrAndActualize(convertToIr.kt:150)
+	at org.jetbrains.kotlin.fir.pipeline.ConvertToIrKt.convertToIrAndActualize(convertToIr.kt:115)
+	at org.jetbrains.kotlin.fir.pipeline.ConvertToIrKt.convertToIrAndActualize$default(convertToIr.kt:88)
+	at org.jetbrains.kotlin.cli.jvm.compiler.legacy.pipeline.JvmCompilerPipelineKt.convertToIrAndActualizeForJvm(jvmCompilerPipeline.kt:100)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmFir2IrPipelinePhase.executePhase(JvmFir2IrPipelinePhase.kt:30)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmFir2IrPipelinePhase.executePhase(JvmFir2IrPipelinePhase.kt:25)
+	at org.jetbrains.kotlin.cli.pipeline.jvm.JvmFir2IrPipelinePhase.executePhase(JvmFir2IrPipelinePhase.kt:19)
+	at org.jetbrains.kotlin.cli.pipeline.PipelinePhase.phaseBody(PipelinePhase.kt:68)
+	at org.jetbrains.kotlin.cli.pipeline.PipelinePhase.phaseBody(PipelinePhase.kt:58)
+	at org.jetbrains.kotlin.config.phaser.NamedCompilerPhase.invoke(CompilerPhase.kt:102)
+	at org.jetbrains.kotlin.backend.common.phaser.CompositePhase.invoke(PhaseBuilders.kt:22)
+	at org.jetbrains.kotlin.config.phaser.CompilerPhaseKt.invokeToplevel(CompilerPhase.kt:53)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.runPhasedPipeline(AbstractCliPipeline.kt:109)
+	at org.jetbrains.kotlin.cli.pipeline.AbstractCliPipeline.execute(AbstractCliPipeline.kt:68)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecutePhased(K2JVMCompiler.kt:51)
+	at org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecutePhased(K2JVMCompiler.kt:42)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.execImpl(CLICompiler.kt:89)
+	at org.jetbrains.kotlin.cli.common.CLICompiler.exec(CLICompiler.kt:359)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunnerBase.runCompiler(IncrementalJvmCompilerRunnerBase.kt:178)
+	at org.jetbrains.kotlin.incremental.IncrementalJvmCompilerRunnerBase.runCompiler(IncrementalJvmCompilerRunnerBase.kt:40)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:504)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:418)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:301)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:128)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:684)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:94)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:1810)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)
+	at java.base/java.lang.reflect.Method.invoke(Unknown Source)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(Unknown Source)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Unknown Source)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Unknown Source)
+	at java.base/java.security.AccessController.doPrivileged(Unknown Source)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Unknown Source)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(Unknown Source)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(Unknown Source)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(Unknown Source)
+	at java.base/java.security.AccessController.doPrivileged(Unknown Source)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.jetbrains.kotlin.backend.common.CompilationException: Back-end: Please report this problem https://kotl.in/issue
+/Users/ahmed/AndroidStudioProjects/t-match/api_client/generated/src/main/kotlin/com/prod/data/remote/generated/models/AuditEntry.kt:32:1
+Problem with `@Serializable
+data class AuditEntry {
+  constructor(id: Uuid, eventType: EventType, actorId: Uuid?, targetId: Uuid?, payload: Map<String, Any>?, createdAt: Instant) /* primary */ {
+    super/*Any*/()
+    /* <init>() */
+
+  }
+
+  @SerialName(value = "id")
+  val id: Uuid
+    field = id
+    get
+
+  @SerialName(value = "eventType")
+  val eventType: EventType
+    field = eventType
+    get
+
+  @SerialName(value = "actorId")
+  val actorId: Uuid?
+    field = actorId
+    get
+
+  @SerialName(value = "targetId")
+  val targetId: Uuid?
+    field = targetId
+    get
+
+  @SerialName(value = "payload")
+  @Contextual
+  val payload: Map<String, Any>?
+    field = payload
+    get
+
+  @SerialName(value = "createdAt")
+  val createdAt: Instant
+    field = createdAt
+    get
+
+  @Serializable
+  enum class EventType : Enum<EventType> {
+    private constructor(value: String) /* primary */ {
+      super/*Enum*/<EventType>()
+      /* <init>() */
+
+    }
+
+    val value: String
+      field = value
+      get
+
+    @SerialName(value = "LOGIN")
+    LOGIN = EventType(value = "LOGIN")
+
+    @SerialName(value = "REGISTER")
+    REGISTER = EventType(value = "REGISTER")
+
+    @SerialName(value = "ONBOARDING")
+    ONBOARDING = EventType(value = "ONBOARDING")
+
+    @SerialName(value = "LIKE")
+    LIKE = EventType(value = "LIKE")
+
+    @SerialName(value = "SKIP")
+    SKIP = EventType(value = "SKIP")
+
+    @SerialName(value = "BLOCK")
+    BLOCK = EventType(value = "BLOCK")
+
+    @SerialName(value = "REPORT")
+    REPORT = EventType(value = "REPORT")
+
+    @SerialName(value = "MATCH")
+    MATCH = EventType(value = "MATCH")
+
+    @SerialName(value = "UNMATCH")
+    UNMATCH = EventType(value = "UNMATCH")
+
+    @SerialName(value = "MESSAGE")
+    MESSAGE = EventType(value = "MESSAGE")
+
+    @SerialName(value = "SHADOW_BAN")
+    SHADOW_BAN = EventType(value = "SHADOW_BAN")
+
+    /* static */ fun values(): Array<EventType> /* Synthetic body for ENUM_VALUES */
+
+    /* static */ fun valueOf(value: String): EventType /* Synthetic body for ENUM_VALUEOF */
+
+    /* static */ val entries: EnumEntries<EventType>
+      get(): EnumEntries<EventType> /* Synthetic body for ENUM_ENTRIES */
+
+    companion object Companion {
+      private constructor() /* primary */ {
+        super/*Any*/()
+        /* <init>() */
+
+      }
+
+      fun serializer(): KSerializer<EventType>
+
+      /* fake */ override operator fun equals(other: Any?): Boolean
+
+      /* fake */ override fun hashCode(): Int
+
+      /* fake */ override fun toString(): String
+
+    }
+
+    /* fake */ override operator fun compareTo(other: EventType): Int
+
+    protected /* fake */ override fun clone(): Any
+
+    /* fake */ override operator fun equals(other: Any?): Boolean
+
+    /* fake */ override fun hashCode(): Int
+
+    /* fake */ override fun toString(): String
+
+    @IntrinsicConstEvaluation
+    /* fake */ override val name: String
+      /* fake */ override get(): String
+
+    /* fake */ override val ordinal: Int
+      /* fake */ override get(): Int
+
+    /* fake */ override fun getDeclaringClass(): @FlexibleNullability Class<@FlexibleNullability EventType?>?
+
+    /* fake */ override fun describeConstable(): @FlexibleNullability Optional<@FlexibleNullability EnumDesc<@FlexibleNullability EventType?>?>?
+
+    @Deprecated(message = "Deprecated in Java")
+    protected_and_package /* fake */ override fun finalize()
+
+  }
+
+  companion object Companion {
+    private constructor() /* primary */ {
+      super/*Any*/()
+      /* <init>() */
+
+    }
+
+    fun serializer(): KSerializer<AuditEntry>
+
+    /* fake */ override operator fun equals(other: Any?): Boolean
+
+    /* fake */ override fun hashCode(): Int
+
+    /* fake */ override fun toString(): String
+
+  }
+
+  @Deprecated(message = "This synthesized declaration should not be used directly", level = DeprecationLevel.HIDDEN)
+  object $serializer : GeneratedSerializer<AuditEntry> {
+    private constructor() /* primary */ {
+      super/*Any*/()
+      /* <init>() */
+
+    }
+
+    override fun serialize(encoder: Encoder, value: AuditEntry)
+
+    override fun deserialize(decoder: Decoder): AuditEntry
+
+    override val descriptor: SerialDescriptor
+      override get
+
+    override fun childSerializers(): Array<KSerializer<*>>
+
+    /* fake */ override fun typeParametersSerializers(): Array<KSerializer<*>>
+
+    /* fake */ override operator fun equals(other: Any?): Boolean
+
+    /* fake */ override fun hashCode(): Int
+
+    /* fake */ override fun toString(): String
+
+  }
+
+  operator fun component1(): Uuid {
+    return <this>.#id
+  }
+
+  operator fun component2(): EventType {
+    return <this>.#eventType
+  }
+
+  operator fun component3(): Uuid? {
+    return <this>.#actorId
+  }
+
+  operator fun component4(): Uuid? {
+    return <this>.#targetId
+  }
+
+  operator fun component5(): Map<String, Any>? {
+    return <this>.#payload
+  }
+
+  operator fun component6(): Instant {
+    return <this>.#createdAt
+  }
+
+  fun copy(id: Uuid = <this>.#id, eventType: EventType = <this>.#eventType, actorId: Uuid? = <this>.#actorId, targetId: Uuid? = <this>.#targetId, payload: Map<String, Any>? = <this>.#payload, createdAt: Instant = <this>.#createdAt): AuditEntry {
+    return AuditEntry(id = id, eventType = eventType, actorId = actorId, targetId = targetId, payload = payload, createdAt = createdAt)
+  }
+
+  override fun toString(): String {
+    return "AuditEntry(" + "id=" + <this>.#id + ", " + "eventType=" + <this>.#eventType + ", " + "actorId=" + <this>.#actorId + ", " + "targetId=" + <this>.#targetId + ", " + "payload=" + <this>.#payload + ", " + "createdAt=" + <this>.#createdAt + ")"
+  }
+
+  override fun hashCode(): Int {
+    var result: Int = <this>.#id.hashCode()
+    result = result.times(other = 31).plus(other = <this>.#eventType.hashCode())
+    result = result.times(other = 31).plus(other = when {
+      EQEQ(arg0 = <this>.#actorId, arg1 = null) -> 0
+      else -> <this>.#actorId.hashCode()
+    })
+    result = result.times(other = 31).plus(other = when {
+      EQEQ(arg0 = <this>.#targetId, arg1 = null) -> 0
+      else -> <this>.#targetId.hashCode()
+    })
+    result = result.times(other = 31).plus(other = when {
+      EQEQ(arg0 = <this>.#payload, arg1 = null) -> 0
+      else -> <this>.#payload.hashCode()
+    })
+    result = result.times(other = 31).plus(other = <this>.#createdAt.hashCode())
+    return result
+  }
+
+  override operator fun equals(other: Any?): Boolean {
+    when {
+      EQEQEQ(arg0 = <this>, arg1 = other) -> return true
+    }
+    when {
+      other !is AuditEntry -> return false
+    }
+    val tmp0_other_with_cast: AuditEntry = other /*as AuditEntry */
+    when {
+      EQEQ(arg0 = <this>.#id, arg1 = tmp0_other_with_cast.#id).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#eventType, arg1 = tmp0_other_with_cast.#eventType).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#actorId, arg1 = tmp0_other_with_cast.#actorId).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#targetId, arg1 = tmp0_other_with_cast.#targetId).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#payload, arg1 = tmp0_other_with_cast.#payload).not() -> return false
+    }
+    when {
+      EQEQ(arg0 = <this>.#createdAt, arg1 = tmp0_other_with_cast.#createdAt).not() -> return false
+    }
+    return true
+  }
+
+  @JvmStatic
+  internal /* static */ fun write$Self(self: AuditEntry, output: CompositeEncoder, serialDesc: SerialDescriptor)
+
+  internal constructor(seen0: Int, id: Uuid?, eventType: EventType?, actorId: Uuid?, targetId: Uuid?, payload: Map<String, Any>?, createdAt: Instant?, serializationConstructorMarker: SerializationConstructorMarker?)
+
+}
+
+`
+Details: kotlinx.serialization compiler plugin internal error: unable to transform declaration, see cause
+	at org.jetbrains.kotlinx.serialization.compiler.extensions.SerializerClassLowering.lower(SerializationLoweringExtension.kt:233)
+	at org.jetbrains.kotlinx.serialization.compiler.extensions.SerializationLoweringExtensionKt$runOnFileInOrder$1.visitClass(SerializationLoweringExtension.kt:46)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitorVoid.visitClass(IrVisitorVoid.kt:44)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitorVoid.visitClass(IrVisitorVoid.kt:18)
+	at org.jetbrains.kotlin.ir.declarations.IrClass.accept(IrClass.kt:72)
+	at org.jetbrains.kotlin.ir.declarations.IrPackageFragment.acceptChildren(IrPackageFragment.kt:27)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitorsKt.acceptChildrenVoid(IrVisitors.kt:23)
+	at org.jetbrains.kotlinx.serialization.compiler.extensions.SerializationLoweringExtensionKt$runOnFileInOrder$1.visitElement(SerializationLoweringExtension.kt:42)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitorVoid.visitPackageFragment(IrVisitorVoid.kt:168)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitorVoid.visitFile(IrVisitorVoid.kt:184)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitorVoid.visitFile(IrVisitorVoid.kt:180)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitorVoid.visitFile(IrVisitorVoid.kt:18)
+	at org.jetbrains.kotlin.ir.declarations.IrFile.accept(IrFile.kt:27)
+	at org.jetbrains.kotlin.ir.visitors.IrVisitorsKt.acceptVoid(IrVisitors.kt:11)
+	at org.jetbrains.kotlinx.serialization.compiler.extensions.SerializationLoweringExtensionKt.runOnFileInOrder(SerializationLoweringExtension.kt:40)
+	at org.jetbrains.kotlinx.serialization.compiler.extensions.SerializationLoweringExtension.generate(SerializationLoweringExtension.kt:197)
+	at org.jetbrains.kotlin.fir.pipeline.Fir2IrPipeline.applyIrGenerationExtensions(convertToIr.kt:571)
+	... 43 more
+Caused by: java.lang.IllegalStateException: Serializer for element of type kotlin.Any has not been found
+	at org.jetbrains.kotlinx.serialization.compiler.backend.ir.SerializerSearchUtilKt.findTypeSerializerOrContext(SerializerSearchUtil.kt:85)
+	at org.jetbrains.kotlinx.serialization.compiler.backend.ir.BaseIrGenerator.createSerializerOnlyForClasses(BaseIrGenerator.kt:511)
+	at org.jetbrains.kotlinx.serialization.compiler.backend.ir.BaseIrGenerator.cacheableChildSerializerInstance(BaseIrGenerator.kt:479)
+	at org.jetbrains.kotlinx.serialization.compiler.backend.ir.BaseIrGenerator.createCachedChildSerializers(BaseIrGenerator.kt:465)
+	at org.jetbrains.kotlinx.serialization.compiler.backend.ir.SerializableIrGenerator.<init>(SerializableIrGenerator.kt:62)
+	at org.jetbrains.kotlinx.serialization.compiler.backend.ir.SerializableIrGenerator$Companion.generate(SerializableIrGenerator.kt:407)
+	at org.jetbrains.kotlinx.serialization.compiler.extensions.SerializerClassLowering.lower(SerializationLoweringExtension.kt:149)
+	... 59 more
+
+

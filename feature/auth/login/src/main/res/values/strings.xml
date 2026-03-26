@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_title">Добро пожаловать</string>
+    <string name="login_subtitle">Войдите, чтобы продолжить</string>
+
+    <string name="login_email_label">Почта</string>
+    <string name="login_email_placeholder">example@mail.com</string>
+    <string name="login_email_error">Введите корректный email</string>
+
+    <string name="login_password_label">Пароль</string>
+    <string name="login_password_placeholder">Минимум 6 символов</string>
+    <string name="login_password_error">Пароль должен быть не менее 6 символов</string>
+    <string name="login_password_show">Показать</string>
+    <string name="login_password_hide">Скрыть</string>
+
+    <string name="login_button">Войти</string>
+    <string name="login_error_credentials">Неверная почта или пароль</string>
+    <string name="login_error_network">Нет подключения к интернету. Проверьте соединение и попробуйте снова</string>
+    <string name="login_error_server">Сервер временно недоступен. Попробуйте чуть позже</string>
+    <string name="login_error_unknown">Что-то пошло не так. Попробуйте ещё раз</string>
+
+    <string name="login_no_account">Нет аккаунта?</string>
+    <string name="login_register">Зарегистрироваться</string>
+</resources>
